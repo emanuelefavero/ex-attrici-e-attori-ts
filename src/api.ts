@@ -30,7 +30,7 @@ export const getActress = async (id: PersonId) => {
   if (!isPersonId(id)) throw new Error(`Invalid Actress ID: ${String(id)}`);
 
   try {
-    return fetchJson(`${ACTRESSES_ENDPOINT}/${id}`, isActress);
+    return await fetchJson(`${ACTRESSES_ENDPOINT}/${id}`, isActress);
   } catch (error) {
     errorHandler(error);
     return null;

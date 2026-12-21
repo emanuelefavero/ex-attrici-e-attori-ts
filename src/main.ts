@@ -15,7 +15,7 @@ const main = async () => {
   });
 };
 
-main().catch(errorHandler);
+await main().catch(errorHandler);
 
 // Render
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = /*html*/ `
