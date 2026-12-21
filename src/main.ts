@@ -1,12 +1,19 @@
 import './style.css';
-import { getActress } from './api';
+import { getActress, getAllActresses, errorHandler } from './api';
 
 const main = async () => {
-  const actress = await getActress(1);
-  actress !== null && console.log(actress);
+  const [firstActress, allActresses] = await Promise.all([
+    getActress(1),
+    getAllActresses(),
+  ]);
+
+  console.log({
+    firstActress,
+    allActresses,
+  });
 };
 
-main().catch((error: unknown) => console.error(error));
+main().catch(errorHandler);
 
 // Render
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = /*html*/ `

@@ -1,5 +1,5 @@
 import type { PersonId } from './types';
-import { isActress, isPersonId } from './guards';
+import { isActress, isPersonId, isAllActresses } from './guards';
 
 export const API_URL = 'http://localhost:3333';
 const ACTRESSES_ENDPOINT = `${API_URL}/actresses`;
@@ -21,14 +21,21 @@ const fetchJson = async <T>(
   return data;
 };
 
+export const errorHandler = (error: unknown) => {
+  if (error instanceof Error) console.error(error.message);
+  else console.error(error);
+};
+
 export const getActress = async (id: PersonId) => {
   if (!isPersonId(id)) throw new Error(`Invalid Actress ID: ${String(id)}`);
 
   try {
-    return await fetchJson(`${ACTRESSES_ENDPOINT}/${id}`, isActress);
+    return fetchJson(`${ACTRESSES_ENDPOINT}/${id}`, isActress);
   } catch (error) {
-    if (error instanceof Error) console.error(error.message);
-    else console.error(error);
+    errorHandler(error);
     return null;
   }
 };
+
+export const getAllActresses = async () =>
+  fetchJson(ACTRESSES_ENDPOINT, isAllActresses);

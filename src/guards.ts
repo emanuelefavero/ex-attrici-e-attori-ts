@@ -38,6 +38,10 @@ export const isActress = (data: unknown): data is Actress => {
   );
 };
 
+export const isAllActresses = (data: unknown): data is Actress[] => {
+  return Array.isArray(data) && data.every(isActress); // true on empty arrays
+};
+
 export const isPersonId = (data: unknown): data is PersonId => {
   return typeof data === 'number';
 };
