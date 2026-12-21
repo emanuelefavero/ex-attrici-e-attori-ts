@@ -88,3 +88,11 @@ Implementa anche le versioni `getActor`, `getAllActors`, `getActors`, `createAct
 ### Bonus 3
 
 Crea la funzione `createRandomCouple` che usa `getAllActresses` e `getAllActors` per restituire un array che ha sempre due elementi. Al primo posto una `Actress` casuale e al secondo posto un `Actor` casuale.
+
+&nbsp;
+
+---
+
+&nbsp;
+
+[**Go To Top &nbsp; ⬆️**](#attrici-e-attori-ts)
