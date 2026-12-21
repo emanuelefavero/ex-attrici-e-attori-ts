@@ -45,3 +45,7 @@ export const isAllActresses = (data: unknown): data is Actress[] => {
 export const isPersonId = (data: unknown): data is PersonId => {
   return typeof data === 'number';
 };
+
+export const isPersonIds = (data: unknown): data is PersonId[] => {
+  return Array.isArray(data) && data.every(isPersonId);
+};

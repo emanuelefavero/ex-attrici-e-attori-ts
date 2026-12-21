@@ -1,15 +1,17 @@
 import './style.css';
-import { getActress, getAllActresses, errorHandler } from './api';
+import { getActress, getActresses, getAllActresses, errorHandler } from './api';
 
 const main = async () => {
-  const [firstActress, allActresses] = await Promise.all([
+  const [firstActress, allActresses, selectedActresses] = await Promise.all([
     getActress(1),
     getAllActresses(),
+    getActresses([2, 3]),
   ]);
 
   console.log({
     firstActress,
     allActresses,
+    selectedActresses,
   });
 };
 

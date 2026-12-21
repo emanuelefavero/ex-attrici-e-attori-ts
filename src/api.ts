@@ -1,5 +1,5 @@
 import type { PersonId } from './types';
-import { isActress, isPersonId, isAllActresses } from './guards';
+import { isActress, isPersonId, isPersonIds, isAllActresses } from './guards';
 
 export const API_URL = 'http://localhost:3333';
 const ACTRESSES_ENDPOINT = `${API_URL}/actresses`;
@@ -37,5 +37,12 @@ export const getActress = async (id: PersonId) => {
   }
 };
 
-export const getAllActresses = async () =>
+export const getAllActresses = () =>
   fetchJson(ACTRESSES_ENDPOINT, isAllActresses);
+
+export const getActresses = (ids: PersonId[]) => {
+  if (!isPersonIds(ids))
+    throw new Error(`Invalid Actress IDs: ${JSON.stringify(ids)}`);
+
+  return Promise.all(ids.map((id) => getActress(id)));
+};
