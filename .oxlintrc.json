@@ -4,6 +4,7 @@
     "typeAware": true
   },
   "rules": {
+    "no-unused-expressions": ["warn", { "allowShortCircuit": true }],
     "typescript/switch-exhaustiveness-check": "error",
     "typescript/no-explicit-any": "error",
     "typescript/consistent-type-imports": "error",

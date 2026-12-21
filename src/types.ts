@@ -9,18 +9,23 @@ export type Person = {
   image: HttpUrl;
 };
 
-export type Nationality =
-  | 'American'
-  | 'British'
-  | 'Australian'
-  | 'Israeli-American'
-  | 'South African'
-  | 'French'
-  | 'Indian'
-  | 'Israeli'
-  | 'Spanish'
-  | 'South Korean'
-  | 'Chinese';
+export type PersonId = Person['id'];
+
+export const NATIONALITIES = [
+  'American',
+  'British',
+  'Australian',
+  'Israeli-American',
+  'South African',
+  'French',
+  'Indian',
+  'Israeli',
+  'Spanish',
+  'South Korean',
+  'Chinese',
+] as const;
+
+export type Nationality = (typeof NATIONALITIES)[number];
 
 export type Actress = Person & {
   most_famous_movies: [string, string, string];

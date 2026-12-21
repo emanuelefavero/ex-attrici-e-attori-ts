@@ -1,7 +1,9 @@
 import './style.css';
+import { getActress } from './api';
 
 const main = async () => {
-  console.log('Hi');
+  const actress = await getActress(1);
+  actress !== null && console.log(actress);
 };
 
 main().catch((error: unknown) => console.error(error));
