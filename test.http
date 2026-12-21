@@ -1,0 +1,24 @@
+# API
+
+@apiUrl = http://localhost:3333
+@resource = actresses
+@id = 1
+
+# Data Example
+# {
+#   "id": 1,
+#   "name": "Meryl Streep",
+#   "birth_year": 1949,
+#   "nationality": "American",
+#   "most_famous_movies": [
+#   ],
+#   "awards": "3 Academy Awards, 9 Golden Globe Awards",
+#   "biography": "Meryl Streep is considered one of the greatest actresses of her generation and has received numerous accolades for her versatile performances.",
+#   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Meryl_Streep_December_2018.jpg/220px-Meryl_Streep_December_2018.jpg"
+# }
+
+### Index
+GET {{apiUrl}}/{{resource}}
+
+### Show
+GET {{apiUrl}}/{{resource}}/{{id}}
