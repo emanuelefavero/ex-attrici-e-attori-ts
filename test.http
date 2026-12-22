@@ -2,6 +2,7 @@
 
 @apiUrl = http://localhost:3333
 @resource = actresses
+@resource2 = actors
 @id = 1
 
 # Data Example
@@ -22,3 +23,9 @@ GET {{apiUrl}}/{{resource}}
 
 ### Show
 GET {{apiUrl}}/{{resource}}/{{id}}
+
+### Index 2
+GET {{apiUrl}}/{{resource2}}
+
+### Show 2
+GET {{apiUrl}}/{{resource2}}/{{id}}

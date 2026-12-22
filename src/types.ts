@@ -23,10 +23,29 @@ export const NATIONALITIES = [
   'Chinese',
 ] as const;
 
+export const ADDITIONAL_NATIONALITIES = [
+  'Scottish',
+  'New Zealand',
+  'Hong Kong',
+  'German',
+  'Canadian',
+  'Irish',
+] as const;
+
 export type Nationality = (typeof NATIONALITIES)[number];
 
+export type AdditionalNationality = (typeof ADDITIONAL_NATIONALITIES)[number];
+
+export type FamousMovies = [string, string, string];
+
 export type Actress = Person & {
-  most_famous_movies: [string, string, string];
+  most_famous_movies: FamousMovies;
   awards: string;
   nationality: Nationality;
+};
+
+export type Actor = Person & {
+  known_for: FamousMovies;
+  awards: [string] | [string, string];
+  nationality: Nationality | AdditionalNationality;
 };
