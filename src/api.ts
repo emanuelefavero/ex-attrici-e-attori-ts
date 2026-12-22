@@ -1,4 +1,4 @@
-import type { PersonId } from './types';
+import type { PersonId, Actress } from './types';
 import { isActress, isPersonId, isPersonIds, isAllActresses } from './guards';
 
 export const API_URL = 'http://localhost:3333';
@@ -46,3 +46,20 @@ export const getActresses = (ids: PersonId[]) => {
 
   return Promise.all(ids.map((id) => getActress(id)));
 };
+
+export const createActress = (data: Omit<Actress, 'id'>): Actress => ({
+  ...data,
+  id: Math.floor(Math.random() * Number.MAX_SAFE_INTEGER),
+});
+
+export const updateActress = (
+  actress: Actress,
+  updates: Partial<Omit<Actress, 'id' | 'name'>>, // Compile-time safety
+): Actress => ({
+  ...actress,
+  ...updates,
+
+  // Runtime safety
+  id: actress.id,
+  name: actress.name,
+});
