@@ -110,3 +110,20 @@ export const updateActor = (
   id: actor.id,
   name: actor.name,
 });
+
+// RANDOM COUPLE
+export const createRandomCouple = async (): Promise<
+  [Actress, Actor] | null
+> => {
+  const [actresses, actors] = await Promise.all([
+    getAllActresses(),
+    getAllActors(),
+  ]);
+
+  const randomActress = actresses[Math.floor(Math.random() * actresses.length)];
+  const randomActor = actors[Math.floor(Math.random() * actors.length)];
+
+  if (!randomActress || !randomActor) return null;
+
+  return [randomActress, randomActor];
+};
