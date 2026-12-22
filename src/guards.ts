@@ -42,7 +42,6 @@ const isFamousMovies = (data: unknown): data is FamousMovies =>
   data.length === 3 &&
   data.every((movie) => typeof movie === 'string');
 
-/** Actress type guard */
 export const isActress = (data: unknown): data is Actress => {
   if (!isPerson(data)) return false;
 
@@ -55,7 +54,6 @@ export const isActress = (data: unknown): data is Actress => {
   return hasMostFamousMovies && hasAwards && hasNationality;
 };
 
-/** Actor type guard */
 export const isActor = (data: unknown): data is Actor => {
   if (!isPerson(data)) return false;
 
@@ -73,12 +71,10 @@ export const isActor = (data: unknown): data is Actor => {
   return hasKnownFor && hasAwards && hasNationality;
 };
 
-/** All actresses type guard */
 export const isAllActresses = (data: unknown): data is Actress[] => {
   return Array.isArray(data) && data.every(isActress); // true on empty arrays
 };
 
-/** All actors type guard */
 export const isAllActors = (data: unknown): data is Actor[] => {
   return Array.isArray(data) && data.every(isActor);
 };

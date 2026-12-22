@@ -1,8 +1,16 @@
-import type { PersonId, Actress } from './types';
-import { isActress, isPersonId, isPersonIds, isAllActresses } from './guards';
+import type { PersonId, Actress, Actor } from './types';
+import {
+  isActress,
+  isActor,
+  isAllActresses,
+  isAllActors,
+  isPersonId,
+  isPersonIds,
+} from './guards';
 
-export const API_URL = 'http://localhost:3333';
+const API_URL = 'http://localhost:3333';
 const ACTRESSES_ENDPOINT = `${API_URL}/actresses`;
+const ACTORS_ENDPOINT = `${API_URL}/actors`;
 
 const fetchJson = async <T>(
   url: string,
@@ -26,6 +34,7 @@ export const errorHandler = (error: unknown) => {
   else console.error(error);
 };
 
+// ACTRESSES
 export const getActress = async (id: PersonId) => {
   if (!isPersonId(id)) throw new Error(`Invalid Actress ID: ${String(id)}`);
 
@@ -62,4 +71,42 @@ export const updateActress = (
   // Runtime safety
   id: actress.id,
   name: actress.name,
+});
+
+// ACTORS
+export const getActor = async (id: PersonId) => {
+  if (!isPersonId(id)) throw new Error(`Invalid Actor ID: ${String(id)}`);
+
+  try {
+    return await fetchJson(`${ACTORS_ENDPOINT}/${id}`, isActor);
+  } catch (error) {
+    errorHandler(error);
+    return null;
+  }
+};
+
+export const getAllActors = () => fetchJson(ACTORS_ENDPOINT, isAllActors);
+
+export const getActors = (ids: PersonId[]) => {
+  if (!isPersonIds(ids))
+    throw new Error(`Invalid Actor IDs: ${JSON.stringify(ids)}`);
+
+  return Promise.all(ids.map((id) => getActor(id)));
+};
+
+export const createActor = (data: Omit<Actor, 'id'>): Actor => ({
+  ...data,
+  id: Math.floor(Math.random() * Number.MAX_SAFE_INTEGER),
+});
+
+export const updateActor = (
+  actor: Actor,
+  updates: Partial<Omit<Actor, 'id' | 'name'>>, // Compile-time safety
+): Actor => ({
+  ...actor,
+  ...updates,
+
+  // Runtime safety
+  id: actor.id,
+  name: actor.name,
 });
